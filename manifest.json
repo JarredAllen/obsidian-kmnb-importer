@@ -1,0 +1,9 @@
+{
+  "id": "kmnb-import",
+  "name": "Keep My Notes Import",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Import notes from Keep My Notes (.kmnb) backup files.",
+  "author": "",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,21 @@
+{
+  "name": "kmnb-import",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Obsidian plugin that imports Keep My Notes .kmnb backups",
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs --watch",
+    "build": "tsc && node esbuild.config.mjs",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/sql.js": "^1.16.1",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "sql.js": "^1.17.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}
