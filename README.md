@@ -9,14 +9,19 @@ This project is not affiliated with Keep My Notes or Obsidian.
 
 ## Install
 
-There is no community plugin listing, so build it from source with a recent version of Node.js:
+The plugin is not in Obsidian's community plugin list. Install it from the [latest release](https://github.com/JarredAllen/obsidian-kmnb-importer/releases/latest) in one of two ways.
 
-```bash
-npm install
-npm run build
-```
+**With [BRAT](https://github.com/TfTHacker/obsidian42-brat)** (easiest on a phone):
 
-Copy `main.js` and `manifest.json` into `<vault>/.obsidian/plugins/kmnb-import/`, restart Obsidian, and enable "Keep My Notes Import" under Settings > Community plugins.
+1. Install and enable BRAT from Obsidian's community plugins.
+2. In BRAT's settings, choose the option to add a beta plugin.
+3. Enter `https://github.com/JarredAllen/obsidian-kmnb-importer`.
+
+**Manually:**
+
+1. Download `main.js` and `manifest.json` from the release.
+2. Put both in `<vault>/.obsidian/plugins/kmnb-import/`. `.obsidian` is a hidden folder.
+3. Restart Obsidian and enable "Keep My Notes Import" under Settings > Community plugins.
 
 The plugin also runs on mobile, though it has only been tried on one phone.
 
@@ -46,7 +51,10 @@ The plugin also runs on mobile, though it has only been tried on one phone.
 
 ## Development
 
+Requires a recent version of Node.js.
+
 ```bash
+npm install
 npm test        # unit tests, using synthetic databases
 npm run build   # type check and bundle
 npm run dev     # rebuild on change
@@ -55,3 +63,10 @@ npm run dev     # rebuild on change
 - `src/kmnb.ts` reads the SQLite backup using [sql.js](https://github.com/sql-js/sql.js).
 - `src/convert.ts` converts note HTML to Markdown and builds filenames and frontmatter.
 - `src/main.ts` contains the Obsidian command, dialog and file creation.
+
+### Releasing
+
+1. Set the new version in both `manifest.json` and `package.json`, then push to the default branch.
+2. Run the "Release" workflow from the repository's Actions tab.
+
+The workflow runs the tests, builds the plugin, and publishes a release with `main.js` and `manifest.json` attached. It stops if a test fails or the version is already tagged.
